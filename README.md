@@ -2,12 +2,28 @@
 
 A React + Vite project containing the Telebook website:
 
-- `/` — Landing page (hero, features, how-it-works, APK download)
+- `/` — Telebook Services online store (6 static products, cart, checkout, Razorpay) — see [Store](#store)
+- `/home` — Landing page (hero, features, how-it-works, APK download)
 - `/download` — same landing page (shareable download link)
 - `/about` — About App
 - `/terms` — Terms & Conditions
 - `/privacy` — Privacy Policy
 - `/delete-account` — Delete Account (with working form state, validation, and disabled submit until both checkboxes are ticked)
+
+## Store
+
+Flow: `/` → `/product/:id` → `/cart` → `/checkout` → Razorpay → `/order-success/:orderId` → `/orders`.
+Policy pages: `/contact-us`, `/shop/terms`, `/shop/privacy-policy`, `/cancellation-refund`, `/shipping-policy`.
+
+- Code is in `src/shop/`; business details in `src/shop/config.js`.
+- Payment uses the backend routes `POST /api/shop/order` and `POST /api/shop/verify`.
+- Prices live in **two** files: `src/shop/products.js` (display) and the backend's
+  `src/config/shopProducts.js` (what is actually charged).
+- Orders are not stored in a database. Customer and item details are in the order's
+  notes on the Razorpay dashboard; "My Orders" is kept in the buyer's browser.
+- `npm run dev` proxies `/api` to `https://api.telebookservices.com` (set
+  `API_PROXY=http://localhost:5000` for a local backend). Builds call the same host, or `VITE_API_BASE_URL` if set. The website's
+  origin must be listed in the backend's `CORS_ORIGIN`.
 
 ## Project structure
 
@@ -117,6 +133,10 @@ npm run preview
   ```
 
 - Navigation uses `react-router-dom`. Add more routes in `src/App.jsx` as needed.
+
+- `npm run build` also writes real HTML for the policy pages (`scripts/prerender.mjs`), so
+  they are readable without JavaScript. In nginx use
+  `try_files $uri $uri/index.html /index.html;`.
 
 - `BrowserRouter` needs an SPA fallback on the server (unknown paths -> `index.html`),
   otherwise a direct hit on `/terms` returns 404. Keep `/downloads/*` out of that

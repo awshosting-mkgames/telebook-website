@@ -167,7 +167,7 @@ export default function PrivacyPolicy() {
       <main className="container">
         <header>
           <h1>Telebook – Privacy Policy</h1>
-          <p className="effective-date">Effective Date: July 22, 2026</p>
+          <p className="effective-date">Effective Date: December 23, 2026</p>
         </header>
 
         <p className="intro">
@@ -183,7 +183,7 @@ export default function PrivacyPolicy() {
           <h3>Account and profile</h3>
           <ul>
             <li>Mobile number, used to log in with a one-time password (OTP).</li>
-            <li>Name, optional "about" text and profile picture.</li>
+            <li>Name, optional "about" text, optional city and profile picture.</li>
             <li>Privacy settings (who can see your last seen/online, photo, about and status), language and theme preferences.</li>
           </ul>
           <h3>Contacts</h3>
@@ -213,7 +213,16 @@ export default function PrivacyPolicy() {
             <li>Chats, messages and contacts cache in a local database, and your login token, profile and settings in app storage. Android cloud backup is disabled for the app.</li>
           </ul>
           <h3>Location</h3>
-          <p>Telebook does not ask for or collect your location.</p>
+          <p>
+            Telebook does not read your device's GPS or precise location. If you choose to add your
+            city to your profile, we store what you type.
+          </p>
+          <h3>Purchases</h3>
+          <p>
+            If you buy coins or a plan, we store the item, amount, date, status and the order or
+            purchase reference. Payments are processed by Google Play or Razorpay. We do not receive
+            or store your card number, UPI PIN or bank password.
+          </p>
         </section>
 
         <section>
@@ -245,6 +254,7 @@ export default function PrivacyPolicy() {
             <li>Your messages and media are shared only with the users, groups or channels you send them to. Channels can be public, and public posts can be seen by anyone.</li>
             <li>Service providers that process data only to run the service: Google Firebase Cloud Messaging (push notifications) and Agora (voice/video calls). See their own privacy policies for details.</li>
             <li>DV Hosting (SMS provider that delivers your OTP), and Amazon Web Services S3 (media storage, Mumbai, India region).</li>
+            <li>Google Play and Razorpay, to process purchases you make.</li>
             <li>Legal requests: we share data with law-enforcement or courts only on a valid legal order, and only the data required by it.</li>
             <li>Telebook contains no advertising, analytics or cross-app tracking SDKs. Firebase is used only for push notifications. We do not sell your personal data.</li>
           </ul>
@@ -253,9 +263,9 @@ export default function PrivacyPolicy() {
         <section>
           <h2>Data Retention</h2>
           <p>
-            We keep your data while your account is active. When you delete your account, your
-            data is removed, other users see you as "Deleted account", and your number can be
-            registered again. Your data is deleted from our servers within 30 days of deletion. Server logs are kept only as long as needed for troubleshooting and security.
+            We keep your data while your account is active. What happens after you delete your
+            account is described under "Account &amp; Data Deletion" below. Server logs are kept
+            only as long as needed for troubleshooting and security.
           </p>
         </section>
 
@@ -274,19 +284,35 @@ export default function PrivacyPolicy() {
         <section id="delete-account">
           <h2>Account &amp; Data Deletion</h2>
           <h3>In the app</h3>
-          <p>Open Telebook → Settings → Delete Account and confirm.</p>
+          <p>
+            Open Telebook → Settings → Delete Account and confirm. Your account and profile are
+            removed immediately, and your messages and files are deleted within 30 days. Deletion
+            is permanent: it is not a temporary deactivation and the account cannot be restored.
+          </p>
           <h3>Without the app</h3>
           <p>
-            Fill in the request form at{" "}
-            <a href="https://www.telebookservices.com/delete-account">https://www.telebookservices.com/delete-account</a>.
-            You can also email <a href="mailto:telebookservices@gmail.com">telebookservices@gmail.com</a> with
-            your registered mobile number.
+            Send a request from{" "}
+            <a href="/delete-account">https://telebookservices.com/delete-account</a> or email{" "}
+            <a href="mailto:telebookservices@gmail.com">telebookservices@gmail.com</a> with your
+            registered mobile number. After confirming that the account is yours, we delete it
+            within 30 days.
           </p>
-          <h3>What is deleted and what is kept</h3>
+          <h3>What is deleted</h3>
+          <ul>
+            <li>Your name, mobile number, profile photo, about text and city.</li>
+            <li>Messages, photos, videos, voice notes and documents you sent. Recipients see "This message was deleted".</li>
+            <li>Your channel posts, broadcasts and status updates.</li>
+            <li>Your synced contacts, blocked list, devices and notification tokens, and your membership of groups and channels.</li>
+          </ul>
+          <h3>What is kept</h3>
+          <ul>
+            <li>Copies of your content that other users forwarded or saved on their own devices.</li>
+            <li>Groups and channels that other members still use.</li>
+            <li>Purchase records, reports, call records, security records and server logs, for legal, accounting, safety and fraud-prevention purposes.</li>
+          </ul>
           <p>
-            Your account data is deleted from our servers within 30 days. For legal and safety
-            reasons, user conversations are retained for 1 year after deletion, in encrypted form,
-            and then deleted.
+            Questions about retained data:{" "}
+            <a href="mailto:telebookservices@gmail.com">telebookservices@gmail.com</a>.
           </p>
         </section>
 
@@ -307,12 +333,12 @@ export default function PrivacyPolicy() {
           </p>
           <ul>
             <li>Login uses mobile number and OTP, and every request is authenticated with a token.</li>
+            <li>Messages are encrypted in transit, and message text is encrypted in our database. Our servers can decrypt it, so reported content can be reviewed and legal requests answered.</li>
             <li>Data in transit: the app connects to our servers at https://api.telebookservices.com, and data sent between the app and our servers is encrypted in transit (HTTPS).</li>
             <li>Messages are not end-to-end encrypted.</li>
             <li>Your login token is stored only on your device, and Android cloud backup is disabled.</li>
             <li>You can see logged-in devices, revoke other devices, log out, block and report users, and set privacy controls.</li>
-            <li>Stored data on our servers is encrypted.</li>
-            <li>Data breach: if a personal data breach occurs, we will notify affected users and the Data Protection Board of India as required by the DPDP Act, without undue delay.</li>
+                        <li>Data breach: if a personal data breach occurs, we will notify affected users and the Data Protection Board of India as required by the DPDP Act, without undue delay.</li>
           </ul>
         </section>
 

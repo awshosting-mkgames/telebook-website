@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 
+import { TELEBOOK_CONFIG } from "../config.js";
+import { API_BASE } from "../shop/config.js";
+
 const styles = `
   .telebook-delete {
     min-height: 100vh;
@@ -78,7 +81,7 @@ const styles = `
 
   .telebook-delete input[type="text"],
   .telebook-delete input[type="email"],
-  .telebook-delete input[type="password"],
+  .telebook-delete input[type="tel"],
   .telebook-delete select,
   .telebook-delete textarea {
     width: 100%;
@@ -163,32 +166,47 @@ const styles = `
   }
 `;
 
-export default function DeleteAccount({ onSubmitDelete, onCancel }) {
+export default function DeleteAccount() {
   const [form, setForm] = useState({
     fullName: "",
-    accountIdentifier: "",
-    password: "",
+    mobile: "",
     reason: "",
-    feedback: "",
     ackMessages: false,
     ackIrreversible: false,
   });
+  const [state, setState] = useState(""); // "", "sending", "sent", "email"
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setForm((prev) => ({ ...prev, [name]: type === "checkbox" ? checked : value }));
   };
 
-  const handleSubmit = (e) => {
+  const body = `Please delete my Telebook account.\n\nName: ${form.fullName}\nRegistered mobile number: ${form.mobile}\nReason: ${form.reason || "-"}`;
+  const mailto = `mailto:${TELEBOOK_CONFIG.supportEmail}?subject=${encodeURIComponent(
+    "Delete my Telebook account"
+  )}&body=${encodeURIComponent(body)}`;
+
+  // Page khud kuch delete nahi karta — request admin ke paas jaati hai.
+  // Server tak na pahunche to bhari hui email ka raasta.
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Wire this up to your real delete-account endpoint, e.g.:
-    // await fetch("/api/account/delete", { method: "POST", body: JSON.stringify(form) });
-    if (onSubmitDelete) {
-      onSubmitDelete(form);
+    setState("sending");
+    try {
+      const res = await fetch(`${API_BASE}/api/account-deletion/request`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: form.fullName, mobile: form.mobile, reason: form.reason }),
+      });
+      if (!res.ok) throw new Error();
+      setState("sent");
+    } catch {
+      setState("email");
+      window.location.href = mailto;
     }
   };
 
-  const canSubmit = form.ackMessages && form.ackIrreversible;
+  const canSubmit =
+    form.ackMessages && form.ackIrreversible && state !== "sending" && state !== "sent";
 
   return (
     <div className="telebook-delete">
@@ -196,16 +214,50 @@ export default function DeleteAccount({ onSubmitDelete, onCancel }) {
 
       <div className="form-container">
         <div className="brand-title">Telebook</div>
-        <h1 className="form-title">Delete Account Permanently</h1>
-        <div className="effective-date">Effective Date: July 22, 2026</div>
+        <div className="effective-date">A Telebook Services app</div>
+        <h1 className="form-title">Request Account Deletion</h1>
+        <div className="effective-date">Effective Date: December 23, 2026</div>
 
         <div className="warning-box">
           <p>
-            <strong>Warning:</strong> This action cannot be undone. Once submitted, your profile,
-            messages, shared media, and contacts will be permanently deleted from Telebook
-            servers.
+            <strong>Fastest way:</strong> in the app, open Settings → Delete Account. If you no
+            longer have the app, send us a request below. We confirm the account is yours and delete
+            it within 30 days. Deletion is permanent.
           </p>
         </div>
+
+        <div className="warning-box">
+          <p>
+            <strong>Removed:</strong> name, mobile number, profile photo, about text, city, status
+            updates, synced contacts, blocked list, notification tokens, group/channel membership,
+            and the messages, photos, videos, files, channel posts and broadcasts you sent.
+          </p>
+          <p>
+            <strong>Kept:</strong> copies that other users forwarded, and purchase, report, call,
+            security and server log records needed for legal, safety and fraud-prevention reasons.
+            Details are in the{" "}
+            <a href="/privacy#delete-account">Privacy Policy</a>.
+          </p>
+        </div>
+
+        {state === "sent" && (
+          <div className="warning-box" role="status">
+            <p>
+              <strong>Request received.</strong> We will contact you to confirm the account is
+              yours and delete it within 30 days.
+            </p>
+          </div>
+        )}
+        {state === "email" && (
+          <div className="warning-box" role="status">
+            <p>
+              <strong>One more step:</strong> we could not submit the form, so your email app
+              should open with the request filled in. Press <strong>Send</strong> there. If nothing
+              opened, <a href={mailto}>click here</a> or email {TELEBOOK_CONFIG.supportEmail} with
+              your registered mobile number.
+            </p>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
@@ -222,26 +274,14 @@ export default function DeleteAccount({ onSubmitDelete, onCancel }) {
           </div>
 
           <div className="form-group">
-            <label htmlFor="accountIdentifier">Registered Email or Phone Number</label>
+            <label htmlFor="mobile">Registered Mobile Number</label>
             <input
-              type="text"
-              id="accountIdentifier"
-              name="accountIdentifier"
-              placeholder="e.g. user@email.com or +123456789"
-              value={form.accountIdentifier}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="password">Confirm Password</label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              placeholder="Enter your current password"
-              value={form.password}
+              type="tel"
+              id="mobile"
+              name="mobile"
+              placeholder="10 digit mobile number"
+              pattern="(\+91)?[6-9][0-9]{9}"
+              value={form.mobile}
               onChange={handleChange}
               required
             />
@@ -261,17 +301,6 @@ export default function DeleteAccount({ onSubmitDelete, onCancel }) {
             </select>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="feedback">Additional Feedback</label>
-            <textarea
-              id="feedback"
-              name="feedback"
-              placeholder="Help us improve Telebook..."
-              value={form.feedback}
-              onChange={handleChange}
-            />
-          </div>
-
           <div className="form-group" style={{ marginTop: "20px" }}>
             <div className="checkbox-group">
               <input
@@ -283,8 +312,8 @@ export default function DeleteAccount({ onSubmitDelete, onCancel }) {
                 required
               />
               <label htmlFor="ackMessages">
-                I understand that my chat history, photos, and voice notes will be permanently
-                purged.
+                I understand that the messages, photos and files I sent will be permanently
+                deleted.
               </label>
             </div>
 
@@ -304,11 +333,11 @@ export default function DeleteAccount({ onSubmitDelete, onCancel }) {
           </div>
 
           <div className="button-group">
-            <button type="button" className="btn btn-cancel" onClick={onCancel}>
+            <button type="button" className="btn btn-cancel" onClick={() => window.history.back()}>
               Cancel
             </button>
             <button type="submit" className="btn btn-delete" disabled={!canSubmit}>
-              Delete Account
+              Send Deletion Request
             </button>
           </div>
         </form>
