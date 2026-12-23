@@ -102,29 +102,29 @@ export default function AboutApp() {
         <section>
           <h2>Welcome to Telebook</h2>
           <p>
-            Telebook is a messaging and communication platform owned and operated by{" "}
-            <strong>Vijay</strong>. The app is designed to help users communicate securely through
-            messaging and other supported communication features.
+            Telebook is a messaging and social app operated by <strong>Telebook Services</strong>.
+            It offers one-to-one and group chats, broadcast lists, channels, status updates and
+            voice and video calls. It is intended for users aged 18 and above.
           </p>
         </section>
 
         <section>
           <h2>Our Mission</h2>
           <p>
-            Our goal is to provide a fast, secure, and reliable communication platform while
-            respecting user privacy and maintaining a safe environment for everyone.
+            Our goal is to provide a fast and reliable communication app that gives users control
+            over their privacy and keeps a safe environment for everyone.
           </p>
         </section>
 
         <section>
           <h2>Main Features</h2>
           <ul>
-            <li>Secure user registration</li>
-            <li>Private messaging</li>
-            <li>Group chats</li>
-            <li>Voice and video calling (if available)</li>
-            <li>Photo, video, and document sharing</li>
-            <li>User profile management</li>
+            <li>Sign-up with mobile number and OTP</li>
+            <li>One-to-one and group chats, broadcast lists and channels</li>
+            <li>Status updates</li>
+            <li>Voice and video calls</li>
+            <li>Photo, video, audio and document sharing</li>
+            <li>Privacy settings, blocking and reporting</li>
             <li>Notifications</li>
           </ul>
         </section>
@@ -142,7 +142,15 @@ export default function AboutApp() {
             <strong>App Name:</strong> Telebook
           </p>
           <p>
-            <strong>Owner:</strong> Vijay
+            <strong>Operated by:</strong> Telebook Services (Owner: Vijay)
+          </p>
+          <p>
+            <strong>Contact:</strong>{" "}
+            <a href="mailto:telebookservices@gmail.com">telebookservices@gmail.com</a>
+          </p>
+          <p>
+            <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms &amp; Conditions</a> ·{" "}
+            <a href="/delete-account">Delete Account</a>
           </p>
         </div>
 

@@ -113,7 +113,7 @@ export default function TermsAndConditions() {
       <main className="terms-container">
         <header className="terms-header">
           <h1>Telebook – Terms & Conditions</h1>
-          <p className="effective-date">Effective Date: July 22, 2026</p>
+          <p className="effective-date">Effective Date: December 23, 2026</p>
         </header>
 
         <p className="intro-text">
@@ -122,7 +122,10 @@ export default function TermsAndConditions() {
 
         <section>
           <h2>1. Eligibility</h2>
-          <p>You must comply with the laws applicable in your country while using Telebook.</p>
+          <p>
+            You must be at least 18 years old and comply with the laws applicable in your country
+            while using Telebook.
+          </p>
         </section>
 
         <section>
@@ -163,13 +166,38 @@ export default function TermsAndConditions() {
           </p>
         </section>
 
-        <section>
-          <h2>6. Privacy</h2>
-          <p>Your use of Telebook is also governed by the Telebook Privacy Policy.</p>
+        <section id="child-safety">
+          <h2>6. Child Safety Standards</h2>
+          <p>
+            Telebook has zero tolerance for child sexual abuse and exploitation (CSAE). You must not
+            create, share, request or promote child sexual abuse material, groom or sexualise a
+            minor, or use Telebook to endanger a child in any way.
+          </p>
+          <ul>
+            <li>Report a user or channel using the Report option in the app, or email <a href="mailto:telebookservices@gmail.com">telebookservices@gmail.com</a>.</li>
+            <li>We remove violating content, ban the accounts involved and report child sexual abuse material to the appropriate authorities as required by law.</li>
+            <li>Child safety contact: Vijay, Telebook Services, <a href="mailto:telebookservices@gmail.com">telebookservices@gmail.com</a>.</li>
+          </ul>
         </section>
 
         <section>
-          <h2>7. Limitation of Liability</h2>
+          <h2>7. Purchases</h2>
+          <p>
+            Coins and plans are digital items for use inside Telebook. The price is shown before you
+            pay. They have no cash value and cannot be transferred. For a payment problem or refund
+            request, email <a href="mailto:telebookservices@gmail.com">telebookservices@gmail.com</a>.
+          </p>
+        </section>
+
+        <section>
+          <h2>8. Privacy</h2>
+          <p>
+            Your use of Telebook is also governed by the <a href="/privacy">Telebook Privacy Policy</a>.
+          </p>
+        </section>
+
+        <section>
+          <h2>9. Limitation of Liability</h2>
           <p>
             Telebook provides the service on an “as available” basis. To the extent permitted by
             law, Telebook is not responsible for indirect or consequential losses arising from the
@@ -178,7 +206,7 @@ export default function TermsAndConditions() {
         </section>
 
         <section>
-          <h2>8. Changes</h2>
+          <h2>10. Changes</h2>
           <p>
             Telebook may modify these Terms at any time. Continued use of the app after changes
             means you accept the updated Terms.
@@ -186,7 +214,7 @@ export default function TermsAndConditions() {
         </section>
 
         <section>
-          <h2>9. Contact</h2>
+          <h2>11. Contact</h2>
           <p>
             For support or legal questions, contact Telebook using the support email provided
             within the app or on the official website.

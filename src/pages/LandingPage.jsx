@@ -257,9 +257,9 @@ const styles = `
 `;
 
 const features = [
-  { icon: "🔒", title: "End-to-End Encryption", text: "Your messages are encrypted from your device to theirs. No one can read them." },
-  { icon: "</>", title: "Open Source", text: "Transparent, community-driven and secure. You can verify our code." },
-  { icon: "◉", title: "No Tracking", text: "We don't collect, store or sell your data. Your privacy is 100% yours." },
+  { icon: "🔒", title: "Encrypted in Transit", text: "Messages travel over secure connections and message text is encrypted on our servers." },
+  { icon: "◎", title: "Privacy Controls", text: "Choose who sees your last seen, photo, about and status. Block or report anyone." },
+  { icon: "◉", title: "No Ads", text: "No advertising or analytics SDKs, and we don't sell your data." },
   { icon: "⬡", title: "Secure & Reliable", text: "Built with modern security standards for a safer messaging experience." },
   { icon: "♟", title: "Group Chats & Channels", text: "Connect with friends, communities and teams — privately." },
   { icon: "↗", title: "Simple & Beautiful", text: "Clean, fast and easy to use. Focus on what matters: your conversations." },
@@ -321,32 +321,27 @@ export default function LandingPage() {
         <section className="hero">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <div className="badge"><span>🔒</span> 100% Privacy. Always.</div>
+              <div className="badge"><span>🔒</span> You control your privacy.</div>
               <h1>
                 Telebook<br />Chat Freely,<br />
                 <span className="gradient">Stay Private.</span>
               </h1>
               <p>
-                Telebook is an open source, end-to-end encrypted messaging app that keeps your
-                conversations 100% private. No tracking. No data mining. Just you and your chats.
+                Telebook is a messaging app for private and group chats, calls, channels and status
+                updates, with privacy controls in your hands.
               </p>
               <div className="checks">
-                <span>Open Source</span>
-                <span>End-to-End Encryption</span>
-                <span>100% Privacy</span>
+                <span>Private &amp; Group Chats</span>
+                <span>Voice &amp; Video Calls</span>
+                <span>No Ads</span>
               </div>
               <div className="hero-actions">
                 <a className="btn btn-primary" href={TELEBOOK_CONFIG.downloadUrl} download>
                   ⇩&nbsp; Download App
                 </a>
-                <a
-                  className="btn btn-outline"
-                  href={TELEBOOK_CONFIG.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ◉&nbsp; View Source
-                </a>
+                <Link className="btn btn-outline" to="/privacy">
+                  Privacy Policy
+                </Link>
               </div>
             </div>
 
@@ -428,11 +423,7 @@ export default function LandingPage() {
                 <a className="btn btn-primary" href={TELEBOOK_CONFIG.downloadUrl} download>
                   ⇩&nbsp; Download App
                 </a>
-                <div className="platforms">
-                  <span className="platform">🤖</span>
-                  <span className="platform">●</span>
-                  <span className="platform">🐧</span>
-                </div>
+                <span style={{ fontSize: "13px", color: "#9eb3ca" }}>Available for Android</span>
               </div>
             </div>
           </div>
@@ -447,9 +438,10 @@ export default function LandingPage() {
                 <img src={LOGO} alt="" />
                 Telebook
               </a>
-              <p>Open Source&nbsp; • &nbsp;End-to-End Encrypted&nbsp; • &nbsp;100% Private</p>
+              <p>Chats&nbsp; • &nbsp;Calls&nbsp; • &nbsp;Channels</p>
             </div>
             <div className="footer-links">
+              <Link to="/">Store</Link>
               <Link to="/about">About App</Link>
               <Link to="/terms">Terms &amp; Conditions</Link>
               <Link to="/privacy">Privacy Policy</Link>
